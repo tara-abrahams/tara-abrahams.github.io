@@ -1522,3 +1522,9 @@ body.mobile-nav-open {
 
 /* No blank line between the writing intro and its button */
 #selected-work .work-intro { margin-bottom: 0; }
+
+/* Keep the download button right beside "View CV", whether the CV is open or closed */
+.cv-layout { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); position: relative; }
+#cv-details { align-self: stretch; }
+#cv-details summary { width: 8rem; box-sizing: border-box; padding-inline: 0; text-align: center; white-space: nowrap; }
+.cv-layout > a.btn { position: absolute; top: 0; left: calc(8rem + var(--space-3)); }
