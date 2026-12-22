@@ -201,18 +201,19 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Open before the browser scrolls to the CV, including on repeated clicks.
-  const cv = document.getElementById('cv-details');
-  if (cv) {
-    function openCV() { cv.open = true; }
-    document.querySelectorAll('a[href="#cv"]').forEach(function (link) {
-      link.addEventListener('click', openCV);
-    });
-    function checkHash() {
-      if (location.hash === '#cv') openCV();
-    }
-    checkHash();
-    window.addEventListener('hashchange', checkHash);
+  // Open a collapsed section before the browser scrolls to it, including on repeated clicks.
+  const collapsed = { '#cv': 'cv-details', '#research': 'research-details', '#selected-work': 'work-details' };
+  function openSection(hash) {
+    const el = document.getElementById(collapsed[hash]);
+    if (el) el.open = true;
   }
+  Object.keys(collapsed).forEach(function (hash) {
+    document.querySelectorAll('a[href="' + hash + '"]').forEach(function (link) {
+      link.addEventListener('click', function () { openSection(hash); });
+    });
+  });
+  function checkHash() { openSection(location.hash); }
+  checkHash();
+  window.addEventListener('hashchange', checkHash);
 
 })();
