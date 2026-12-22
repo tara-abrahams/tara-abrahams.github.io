@@ -1519,3 +1519,6 @@ body.mobile-nav-open {
 .eyebrow-item { display: inline-block; }
 @media (min-width: 701px) { .eyebrow-veteran::before { content: "| "; } }
 @media (max-width: 700px) { .eyebrow-item { display: block; } }
+
+/* No blank line between the writing intro and its button */
+#selected-work .work-intro { margin-bottom: 0; }
