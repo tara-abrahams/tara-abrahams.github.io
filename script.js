@@ -201,4 +201,18 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
+  // Open before the browser scrolls to the CV, including on repeated clicks.
+  const cv = document.getElementById('cv-details');
+  if (cv) {
+    function openCV() { cv.open = true; }
+    document.querySelectorAll('a[href="#cv"]').forEach(function (link) {
+      link.addEventListener('click', openCV);
+    });
+    function checkHash() {
+      if (location.hash === '#cv') openCV();
+    }
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+  }
+
 })();
