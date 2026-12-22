@@ -1502,3 +1502,20 @@ body.mobile-nav-open {
 }
 
 .section-details summary { margin-top: var(--space-4); }
+
+/* Collapsible sections: solid green toggle buttons, no divider lines */
+#cv-details summary,
+.section-details summary {
+  width: fit-content;
+  padding: var(--space-3) var(--space-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+}
+#cv-details summary:hover,
+.section-details summary:hover { background-color: var(--color-primary-hover); }
+.eyebrow-item { display: inline-block; }
+@media (min-width: 701px) { .eyebrow-veteran::before { content: "| "; } }
+@media (max-width: 700px) { .eyebrow-item { display: block; } }
